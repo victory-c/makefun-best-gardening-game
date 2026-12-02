@@ -37,7 +37,7 @@ export function paintPlant(g,id,age,days,x,y,time,variant=0){
   g.restore();
 }
 export function paintGardener(g,x,y,time,watering=false,walking=false){
-  g.save();g.translate(x,y);ellipse(g,0,6,15,5,'#243e3930');
+  g.save();g.translate(x,y);g.scale(1.2,1.2);ellipse(g,0,6,15,5,'#243e3930');
   const step=walking?Math.sin(time*12)*4:0;
   line(g,[[-5,-4],[-6,5+step]],'#3c544c',5);line(g,[[5,-4],[7,5-step]],'#3c544c',5);
   roundRect(g,-11,-27,22,25,7,'#cf9666');path(g,[[-7,-24],[7,-24],[9,-3],[-9,-3]],'#55797a');

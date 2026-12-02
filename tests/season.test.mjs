@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const require=createRequire(process.env.PLAYWRIGHT_MODULE||`${process.env.TMPDIR}/garden-tools/package.json`);
 const {chromium}=require('playwright');
 const browser=await chromium.launch({headless:true});
-const page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1,reducedMotion:'reduce'});
+const page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1});
 const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
 await page.goto('http://127.0.0.1:8087/');await page.waitForTimeout(300);
 const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dew-ember-garden-v1')));

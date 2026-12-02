@@ -7,6 +7,8 @@ import {GardenAudio} from './audio.js';
 const $=id=>document.getElementById(id),canvas=$('garden'),renderer=new GardenRenderer(canvas),audio=new GardenAudio();
 const SAVE_KEY='dew-ember-garden-v1';
 let state=createGarden(),tool='water',seed='rose',busy=false,saveAvailable=true;
+const draggedBeds=new Set();
+canvas.addEventListener('pointerdown',()=>draggedBeds.clear());
 try{const saved=JSON.parse(localStorage.getItem(SAVE_KEY));if(validSave(saved))state=saved;}catch{}
 function refresh(){updateJournal(state,tool,seed);if(renderer.hover>=0)inspectBed(state.beds[renderer.hover]);}
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch{if(saveAvailable){toast('Browser storage is unavailable. This garden will last for this visit.');saveAvailable=false;}}}
@@ -22,9 +24,9 @@ function endDay(){
   setTimeout(()=>{busy=false;},450);
 }
 function canvasPoint(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*960/r.width,y:(e.clientY-r.top)*660/r.height};}
-canvas.addEventListener('pointermove',e=>{const p=canvasPoint(e);renderer.hover=renderer.bedAt(p.x,p.y);inspectBed(state.beds[renderer.hover]);canvas.style.cursor=renderer.hover>=0||p.x<155&&p.y>310&&p.y<450?'pointer':'crosshair';});
+canvas.addEventListener('pointermove',e=>{const p=canvasPoint(e);renderer.hover=renderer.bedAt(p.x,p.y);inspectBed(state.beds[renderer.hover]);if(e.buttons===1&&tool==='water'&&renderer.hover>=0&&!draggedBeds.has(renderer.hover)){draggedBeds.add(renderer.hover);tend(renderer.hover);}canvas.style.cursor=renderer.hover>=0||p.x<155&&p.y>310&&p.y<450?'pointer':'crosshair';});
 canvas.addEventListener('pointerleave',()=>{renderer.hover=-1;inspectBed(null);});
-canvas.addEventListener('click',e=>{canvas.focus({preventScroll:true});const p=canvasPoint(e),i=renderer.bedAt(p.x,p.y);if(i>=0)tend(i);else if(p.x<155&&p.y>310&&p.y<450)refill();else{renderer.player.tx=p.x;renderer.player.ty=p.y;}});
+canvas.addEventListener('click',e=>{if(tool==='water'&&draggedBeds.size)return;canvas.focus({preventScroll:true});const p=canvasPoint(e),i=renderer.bedAt(p.x,p.y);if(i>=0)tend(i);else if(p.x<155&&p.y>310&&p.y<450)refill();else{renderer.player.tx=p.x;renderer.player.ty=p.y;}});
 $('tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b){tool=b.dataset.tool;refresh();}});
 $('seeds').addEventListener('click',e=>{const buy=e.target.closest('[data-buy]'),select=e.target.closest('[data-seed]');if(buy){if(buySeed(state,buy.dataset.buy)){audio.play('plant');toast('One new seed tucked into your satchel.');changed();}else toast(state.finished?'The season is resting.':'Not enough crowns. Deliver an order or sell spare harvest.');}else if(select){seed=select.dataset.seed;tool='plant';refresh();}});
 $('orders').addEventListener('click',e=>{const b=e.target.closest('[data-order]');if(b&&deliverOrder(state,Number(b.dataset.order))){audio.play('order');toast('A basket sent down the hill. A neighbour lights a lantern.');changed();}});
