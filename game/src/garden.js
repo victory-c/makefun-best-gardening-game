@@ -8,9 +8,9 @@ export const CROPS = [
   {id:'blue',name:'Duskberry',days:4,price:6,value:15,color:'#8299bd',tag:'regrows · thirsty',yield:2}
 ];
 export const ORDERS = [
-  {name:'A supper for Mara',needs:{rose:4,pea:2},reward:35},
-  {name:'Lights for the quay',needs:{lace:4,squash:2},reward:65},
-  {name:'The midnight preserve',needs:{blue:4,pea:4},reward:55}
+  {name:'A supper for Mara',needs:{rose:8,pea:4},reward:45},
+  {name:'Lights for the quay',needs:{lace:8,squash:4},reward:85},
+  {name:'The midnight preserve',needs:{blue:8,pea:8},reward:75}
 ];
 export const TOOLS=[{id:'water',name:'Water',icon:'♧',hint:'1 · refill at pond'}, {id:'plant',name:'Sow',icon:'♧',hint:'2 · choose a seed'}, {id:'harvest',name:'Gather',icon:'♧',hint:'3 · ripe crops'}, {id:'compost',name:'Compost',icon:'♧',hint:'4 · restore soil'}];
 export const cropById = id => CROPS.find(c=>c.id===id);
@@ -85,7 +85,7 @@ export function deliverOrder(state,i){
 export function sellSpare(state){
   if(state.finished)return 0;
   let earned=0;
-  for(const c of CROPS){const reserve=Math.max(0,...ORDERS.filter((o,i)=>!state.orders[i]).map(o=>o.needs[c.id]||0));
+  for(const c of CROPS){const reserve=ORDERS.reduce((n,o,i)=>n+(state.orders[i]?0:o.needs[c.id]||0),0);
     const n=Math.max(0,state.basket[c.id]-reserve);earned+=n*c.value;state.basket[c.id]-=n;
   }
   state.coins+=earned;return earned;

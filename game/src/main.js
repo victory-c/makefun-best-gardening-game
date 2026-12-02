@@ -49,7 +49,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>renderer.keys.delete(e.key.toLowerCase()));
 window.addEventListener('blur',()=>renderer.keys.clear());
-$('modal').addEventListener('show',()=>renderer.keys.clear());
+new MutationObserver(()=>renderer.keys.clear()).observe($('modal'),{attributes:true,attributeFilter:['open']});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)renderer.keys.clear();});
 refresh();
 function frame(t){renderer.draw(state,t);requestAnimationFrame(frame);}requestAnimationFrame(frame);

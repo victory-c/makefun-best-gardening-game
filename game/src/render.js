@@ -19,7 +19,7 @@ export class GardenRenderer{
     this.player.tx=Math.max(150,Math.min(810,this.player.tx));this.player.ty=Math.max(230,Math.min(578,this.player.ty));
     const distance=Math.hypot(this.player.tx-this.player.x,this.player.ty-this.player.y),step=Math.min(distance,190*dt);
     if(distance>.1){this.player.x+=(this.player.tx-this.player.x)/distance*step;this.player.y+=(this.player.ty-this.player.y)/distance*step;}
-    paintLandscape(g,t,state.day);
+    paintLandscape(g,t,state.day,state.orders.filter(Boolean).length);
     for(let i=0;i<24;i++)this.paintBed(state,i,t);
     // Render a trellis-height gardener in front of beds, never hidden under UI.
     paintGardener(g,this.player.x,this.player.y,t,this.time<this.watering,distance>2);

@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Original cliffside landscape: layered paper-like hills, stonework, a pond and a seed house.
 import {ellipse,path,line,text,roundRect,leaf} from './botanical-art.js';
-export function paintLandscape(g,time,day){
-  const sky=g.createLinearGradient(0,0,0,190);sky.addColorStop(0,'#d6dec6');sky.addColorStop(1,'#edf0d9');g.fillStyle=sky;g.fillRect(0,0,960,660);
+export function paintLandscape(g,time,day,lights=0){
+  const evening=day>=12;
+  const sky=g.createLinearGradient(0,0,0,190);sky.addColorStop(0,evening?'#c0b8b3':'#d6dec6');sky.addColorStop(1,evening?'#f0dab6':'#edf0d9');g.fillStyle=sky;g.fillRect(0,0,960,660);
   ellipse(g,735,76,29,29,'#f0df9d');ellipse(g,735,76,36,36,'#f3e8b42a');
   path(g,[[0,110],[80,80],[145,91],[222,62],[290,87],[380,38],[470,78],[560,47],[640,91],[740,53],[860,85],[960,58],[960,200],[0,200]],'#aebda7');
   path(g,[[0,128],[76,114],[140,130],[222,91],[314,121],[400,91],[520,117],[625,98],[704,125],[808,96],[960,118],[960,200],[0,200]],'#8aa58e');
@@ -25,7 +26,11 @@ export function paintLandscape(g,time,day){
   for(let x=167;x<821;x+=54){roundRect(g,x,202,6,33,2,'#9d9065');ellipse(g,x+3,202,3,2,'#c7b58b');}
   line(g,[[170,212],[817,212]],'#b3a276',4);line(g,[[170,225],[817,225]],'#b3a276',3);
   line(g,[[176,178],[291,198],[406,204],[521,208],[636,202],[751,186],[817,176]],'#566f53',1);
-  for(let j=0;j<9;j++){const x=184+j*76,y=183+Math.sin(j/8*Math.PI)*23;line(g,[[x,y],[x,y+8]],'#6d7752',1);roundRect(g,x-5,y+7,10,14,3,j%2?'#d8ad63':'#c78052','#977848');line(g,[[x-5,y+10],[x+5,y+10]],'#e8d398',1);}
+  for(let j=0;j<9;j++){const x=184+j*76,y=183+Math.sin(j/8*Math.PI)*23;line(g,[[x,y],[x,y+8]],'#6d7752',1);
+    if(j<lights*3){const halo=g.createRadialGradient(x,y+14,1,x,y+14,24);halo.addColorStop(0,'#ffe6a585');halo.addColorStop(1,'#ffe6a500');ellipse(g,x,y+14,24,24,halo);}
+    roundRect(g,x-5,y+7,10,14,3,j<lights*3?'#f4d283':j%2?'#d8ad63':'#c78052','#977848');line(g,[[x-5,y+10],[x+5,y+10]],'#e8d398',1);
+    if(j<lights*3)line(g,[[x,y+13],[x,y+17]],'#fff2ba',2);
+  }
   paintPond(g,time);paintSeedHouse(g);
   // Small irregular grass and flowers, deterministic positions (no random render noise).
   for(let j=0;j<95;j++){const x=(j*131.43)%960,y=222+(j*61.27)%358;if(x>155&&x<800)continue;if(x<150&&y>300&&y<452)continue;
