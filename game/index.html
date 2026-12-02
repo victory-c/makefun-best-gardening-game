@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263e36"><title>Dew & Ember — A garden for the long night</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<header>
+<div class="brand"><span class="brandmark">✳</span><div><h1>Dew <i>&</i> Ember</h1><p>A GARDEN FOR THE LONG NIGHT</p></div></div>
+<div id="weather" class="weather"></div>
+<div class="resources"><span id="coins"></span><span id="water"></span><button id="sound" title="Toggle original synthesized garden sounds">♫ Sound off</button><button id="help" aria-label="How to play">?</button></div>
+</header>
+<main>
+<section class="garden" aria-label="Interactive garden">
+<div class="garden-top"><span>THE CLIFFSIDE PATCH</span><span id="day-label"></span></div>
+<canvas id="garden" width="960" height="660" tabindex="0" aria-label="Garden beds. Use arrow keys or WASD to walk, Space to use selected tool, number keys to change tools. Click a bed to tend it."></canvas>
+<div id="hover" class="inspect"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="garden-bottom"><span id="garden-note">Every small thing, tended.</span><span>WASD move · Space tend · E next day</span></div>
+</section>
+<aside>
+<section class="calendar"><div class="section-heading"><h2>Season of embers</h2><span>14 DAYS</span></div><div id="calendar"></div><div id="forecast"></div></section>
+<section class="orders"><div class="section-heading"><h2>The lantern feast</h2><span id="order-count">0 / 3</span></div><p class="muted">Grow a little light for your neighbours.</p><div id="orders"></div></section>
+<section class="inventory"><div class="section-heading"><h2>Your seed satchel</h2><span>CLICK TO SOW</span></div><div id="seeds"></div></section>
+<section class="harvest"><div class="section-heading"><h2>Harvest basket</h2><button id="sell" class="text-button">Sell spare ↗</button></div><div id="basket"></div></section>
+<button id="next" class="next">End day <span>E →</span></button>
+</aside>
+</main>
+<footer><div id="tools"></div><div class="footer-note"><span id="tutorial">01 / Water a thirsty bed</span><button id="restart" class="text-button">New season</button></div></footer>
+</div>
+<dialog id="modal"><div id="modal-content"></div><button id="modal-close" class="next">Back to the garden →</button></dialog>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
